@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>朱阳 ｜ 电商数据分析作品集</title>
+<title>朱阳 ｜ 电商运营 · 数据分析作品集</title>
 <style>
   :root{
     --navy:#1F3A5F; --navy2:#2E5A87; --orange:#E76F51; --teal:#2A9D8F;
@@ -60,6 +60,8 @@
   .card .big{font-size:30px;font-weight:700;color:var(--orange);line-height:1.2;
              margin:6px 0 8px}
   .card p{margin:0;font-size:13.5px;color:var(--grey)}
+  .card .act{margin:11px 0 0;padding-top:9px;border-top:1px dashed #E3E9F0;
+             font-size:12.5px;color:var(--navy);line-height:1.55}
 
   /* ---------- shots ---------- */
   .shots{display:grid;grid-template-columns:1fr;gap:18px}
@@ -117,19 +119,19 @@
 
 <div class="hero">
   <div class="wrap">
-    <div class="eyebrow">Data Analysis × E-commerce</div>
+    <div class="eyebrow">电商运营 × 数据分析</div>
     <h1>朱阳</h1>
     <p class="lead">用数据找到运营里最值钱的那一个动作。</p>
     <p class="lead" style="color:#9FB8D2;font-size:15px">
-      基于 Olist 电商平台 9 张业务表、96,478 笔已签收订单，
-      独立完成从数据清洗、MySQL 建库、12 条 SQL 分析到运营建议的完整链路。
+      把 9 张业务表、96,478 笔已签收订单，拆成收入、留存、口碑三个问题，
+      最后落到 5 条能直接执行的运营建议。
     </p>
     <div class="kpis">
       <div class="kpi"><b>96,478</b><span>笔已签收订单</span></div>
       <div class="kpi"><b>1,542 万</b><span>GMV（BRL）</span></div>
       <div class="kpi"><b>1.72 分</b><span>超时与按时订单的评分差</span></div>
     </div>
-    <p class="sub">商务数据分析与应用 ｜ 江西职业技术大学 ｜ 2027 届 ｜ 可随时到岗</p>
+    <p class="sub">求职方向：电商运营助理 / 数据分析助理 ｜ 商务数据分析与应用 ｜ 2027 届 ｜ 可随时到岗</p>
   </div>
 </div>
 
@@ -138,10 +140,10 @@
     <h2 class="h2">项目概览<small>一个从原始 CSV 走到运营建议的完整闭环</small></h2>
     <div class="rule"></div>
     <div class="facts">
-      <div class="fact"><b>9 张表</b><span>119 MB 原始数据</span></div>
-      <div class="fact"><b>96,478 × 30</b><span>清洗后订单级宽表</span></div>
-      <div class="fact"><b>10 张表 · 66 万行</b><span>导入 MySQL 8.4</span></div>
-      <div class="fact"><b>12 条 SQL</b><span>含 CTE 与窗口函数</span></div>
+      <div class="fact"><b>96,478 笔</b><span>已签收订单</span></div>
+      <div class="fact"><b>1,542 万</b><span>GMV（BRL）· 客单价 159.86</span></div>
+      <div class="fact"><b>5 个</b><span>业务问题 · 12 条 SQL</span></div>
+      <div class="fact"><b>5 条</b><span>运营建议，每条都有目标与验证方式</span></div>
     </div>
   </div>
 </section>
@@ -155,16 +157,19 @@
         <h3>履约时效是口碑的杠杆</h3>
         <div class="big">8% → 一半差评</div>
         <p>超时订单只占 8.11%，却贡献了一半以上的差评。平均评分 2.57 分，按时订单 4.29 分，相差 1.72 分。</p>
+        <p class="act">→ 把超时率做成卖家考核指标，目标从 8.11% 压到 5% 以内</p>
       </div>
       <div class="card">
         <h3>复购几乎为零</h3>
         <div class="big">3.00%</div>
         <p>行业健康区间 20%–40%。但复购用户人均消费是单次用户的 1.92 倍，51% 的复购发生在首购后 30 天内。</p>
+        <p class="act">→ 首购后第 7 / 14 / 30 天三档触达，抢住 30 天的召回窗口</p>
       </div>
       <div class="card">
         <h3>供给高度集中</h3>
         <div class="big">82.29%</div>
         <p>3,095 个卖家中，头部 20%（594 家）贡献 82.29% 的 GMV，尾部 50% 只贡献 3.31%。</p>
+        <p class="act">→ 头部做保障、腰部做扶持、长尾做自助，别让平台只有一条腿</p>
       </div>
     </div>
   </div>
@@ -207,25 +212,26 @@
     <h2 class="h2">怎么做的<small>六步，每一步都能说清为什么</small></h2>
     <div class="rule"></div>
     <div class="steps">
-      <div class="step"><i>STEP 1</i><h4>口径先行</h4><p>先定 GMV、复购率、履约天数的算法，再动数据。口径不清，后面全白做。</p></div>
-      <div class="step"><i>STEP 2</i><h4>清洗与合并</h4><p>只保留已签收订单，三张明细表聚合到订单级，拼成 30 列宽表。</p></div>
-      <div class="step"><i>STEP 3</i><h4>入库建模</h4><p>MySQL 建 10 张表，显式字段类型与索引，导入 66 万行并核对行数。</p></div>
-      <div class="step"><i>STEP 4</i><h4>多维分析</h4><p>12 条 SQL 覆盖经营总览、品类、用户、履约、卖家五个维度。</p></div>
-      <div class="step"><i>STEP 5</i><h4>可视化</h4><p>3 个看板 11 张图，每张图下面必须写一句"所以呢"。</p></div>
-      <div class="step"><i>STEP 6</i><h4>落到动作</h4><p>12 页报告 + 8 页汇报，5 条建议每条都有目标和验证方式。</p></div>
+      <div class="step"><i>STEP 1</i><h4>先把口径定死</h4><p>GMV 含不含运费、退款怎么算、复购率的分子分母是谁。口径不清，后面全白做。</p></div>
+      <div class="step"><i>STEP 2</i><h4>拼成一张表</h4><p>9 张业务表合成一张订单级宽表，一行一个订单，后面所有分析都从它取数。</p></div>
+      <div class="step"><i>STEP 3</i><h4>建库，让指标可复现</h4><p>MySQL 建 10 张表、导入 66 万行，任何结论都能用一条 SQL 重跑出来。</p></div>
+      <div class="step"><i>STEP 4</i><h4>五个维度找问题</h4><p>经营总览、品类结构、用户复购、履约口碑、卖家分层，一个维度一个判断。</p></div>
+      <div class="step"><i>STEP 5</i><h4>画出来，配一句「所以呢」</h4><p>3 个看板 11 张图。图本身不说话，图下面那行结论才说话。</p></div>
+      <div class="step"><i>STEP 6</i><h4>变成能执行的动作</h4><p>5 条建议，每条写清「做什么、目标指标、怎么验证」，不是「建议加强管理」。</p></div>
     </div>
   </div>
 </section>
 
 <section class="alt">
   <div class="wrap">
-    <h2 class="h2">技能<small>能独立完成从取数到出图的全流程</small></h2>
+    <h2 class="h2">技能<small>会算数，也知道算出来的数字该怎么用</small></h2>
     <div class="rule"></div>
     <div class="tags">
+      <span class="tag"><b>业务指标</b> · GMV / 客单价 / 复购率 / 履约时效 / 差评率</span>
+      <span class="tag"><b>Excel</b> · 透视表 / VLOOKUP / SUMIFS / 图表</span>
       <span class="tag"><b>SQL</b> · 多表关联 / 分组聚合 / CTE / 窗口函数</span>
+      <span class="tag"><b>Python</b> · pandas 清洗合并 / matplotlib 出图</span>
       <span class="tag"><b>MySQL 8.4</b> · 建库建表 / 索引设计 / 数据导入</span>
-      <span class="tag"><b>Python</b> · pandas 清洗与合并 / matplotlib 出图</span>
-      <span class="tag"><b>Excel</b> · 透视表 / VLOOKUP / SUMIFS</span>
       <span class="tag"><b>BI</b> · Power BI / 帆软看板</span>
     </div>
   </div>
@@ -239,7 +245,7 @@
       邮箱 <a href="mailto:2822187633@qq.com">2822187633@qq.com</a>　·　
       电话 <a href="tel:14796960460">147-9696-0460</a>
     </p>
-    <p class="meta">朱阳 ｜ 商务数据分析与应用 ｜ 2027 届 ｜ 目标城市：上海 ｜ 可随时到岗</p>
+    <p class="meta">朱阳 ｜ 求职方向：电商运营助理 / 数据分析助理 ｜ 2027 届 ｜ 目标城市：上海 ｜ 可随时到岗</p>
   </div>
 </footer>
 
